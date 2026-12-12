@@ -1,0 +1,33 @@
+/* ==========================================================================
+   01. DESIGN TOKENS (CSS CUSTOM PROPERTIES)
+   ========================================================================== */
+:root {
+  --bg-paper: #F4F2ED;
+  --bg-paper-deep: #E8E3D7;
+  --ink: #0B0B0C;
+  --ink-muted: #4A4945;
+  --ink-on-dark: #F4F2ED;
+  --ink-muted-on-dark: #B6B8BE;
+
+  --accent-yellow: #FFD21F;
+  --accent-red: #E5322D;
+  --accent-red-aa: #B7201C;
+  --accent-blue: #2F4BFF;
+  --accent-grey: #9AA0A6;
+
+  --rule-ink: rgba(11, 11, 12, 0.16);
+  --rule-ink-strong: rgba(11, 11, 12, 0.85);
+  --rule-dark: rgba(244, 242, 237, 0.18);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-pitchgami: 'Syne', 'Space Grotesk', sans-serif;
+  --font-wicket: 'Fraunces', Georgia, serif;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max-width: 1400px;
+  --header-h: 70px;
+
+  --ease-fold: cubic-bezier(0.22, 1, 0.36, 1);
+}
