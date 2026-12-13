@@ -38,7 +38,7 @@ const VENTURES: Venture[] = [
     category: 'AI video · Football',
     tagline: 'Football, unfolded.',
     description:
-      'An AI video venture where football meets the art of the fold — pitch and origami in one idea. Independent, and part of the NTHFOLD ecosystem.',
+      'An AI video venture telling football stories in a paper-cut style — players, pitches and moments made of paper. Independent, and part of the NTHFOLD ecosystem.',
     cta: siteConfig.ventures.pitchgami ? { label: 'Explore Pitchgami', href: siteConfig.ventures.pitchgami } : undefined,
     logo: { src: pitchgamiIcon, alt: 'Pitchgami logo — a folded-paper letter P made from a football pitch, with a ball', size: 1024 },
     dot: 'text-[#1BBC5F]',

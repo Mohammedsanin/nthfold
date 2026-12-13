@@ -15,7 +15,7 @@ export const siteConfig = {
     location: clean(env.VITE_CONTACT_LOCATION),
   },
   ventures: {
-    pitchgami: clean(env.VITE_PITCHGAMI_URL),
+    pitchgami: clean(env.VITE_PITCHGAMI_URL) || 'https://pitchgami.nthfold.in',
     foldedwicket: clean(env.VITE_FOLDEDWICKET_URL),
   },
   social: [
