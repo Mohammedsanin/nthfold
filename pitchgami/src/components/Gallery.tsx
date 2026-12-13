@@ -3,6 +3,7 @@ import { ScrollTrigger } from '../lib/gsap'
 import { POSTS } from '../lib/posts'
 import { INSTAGRAM_URL, YOUTUBE_URL } from '../lib/config'
 import { SectionHead } from './SectionHead'
+import { LatestVideos } from './LatestVideos'
 
 const FIRST = 6
 const TILT = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]']
@@ -24,10 +25,13 @@ export function Gallery() {
           Fresh from <span className="text-pitch-deep">@pitchgami.</span>
         </SectionHead>
         <p data-reveal className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-sumi/75">
-          Players, clubs, tactics and transfers. Watch the latest posts here, or find the full videos on YouTube.
+          Players, clubs, tactics and transfers. The newest videos from YouTube, plus highlights from Instagram.
         </p>
 
-        <ul className="mt-16 grid grid-cols-[minmax(0,400px)] justify-center gap-x-8 gap-y-14 sm:grid-cols-[repeat(2,minmax(0,400px))] xl:grid-cols-[repeat(3,minmax(0,400px))]">
+        <LatestVideos />
+
+        <h3 className="mt-20 font-mincho text-2xl font-bold">From Instagram</h3>
+        <ul className="mt-10 grid grid-cols-[minmax(0,400px)] justify-center gap-x-8 gap-y-14 sm:grid-cols-[repeat(2,minmax(0,400px))] xl:grid-cols-[repeat(3,minmax(0,400px))]">
           {posts.map((p, i) => {
             const url = `https://www.instagram.com/${p.kind}/${p.code}/`
             const label = `${p.kind === 'reel' ? 'Reel' : 'Post'} · ${p.date}`

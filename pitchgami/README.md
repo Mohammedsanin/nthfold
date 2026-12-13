@@ -17,7 +17,7 @@ Copy `.env.example` to `.env`:
 - `VITE_NTHFOLD_URL`: the parent company link. Defaults to https://nthfold.in.
 - `VITE_PITCHGAMI_YOUTUBE`, `_INSTAGRAM`, `_X`, `_TIKTOK`: channel links. YouTube and Instagram default to @pitchgami; X and TikTok appear only when set.
 
-The gallery posts are listed in `src/lib/posts.ts`. Add new Instagram post codes there.
+The gallery has two parts. **Latest videos** updates itself from the YouTube channel feed (`api/latest-videos.js`, cached for 10 minutes). **From Instagram** is a hand-picked list in `src/lib/posts.ts`; add new post codes there.
 
 ## Deploy to pitchgami.nthfold.in
 
