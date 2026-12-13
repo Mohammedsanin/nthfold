@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import '@fontsource/shippori-mincho/400.css';
+@import '@fontsource/shippori-mincho/700.css';
+@import '@fontsource/shippori-mincho/800.css';
+@import '@fontsource/zen-kaku-gothic-new/500.css';
+@import '@fontsource/zen-kaku-gothic-new/700.css';
+
+@theme {
+  --color-washi: #f2ece0;
+  --color-kinari: #e8dfcc;
+  --color-sumi: #1c1b18;
+  --color-shu: #c8371f;
+  --color-pitch: #1faf5a;
+  --color-pitch-deep: #138a44;
+  --color-kin: #ffbe27;
+  --color-nezumi: #8a857a;
+
+  --font-mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-gothic: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+
+  --ease-fold: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility tate {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@utility label {
+  font-family: var(--font-gothic);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+html {
+  background: var(--color-washi);
+  color: var(--color-sumi);
+  font-family: var(--font-gothic);
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 4rem;
+}
+body {
+  overflow-x: clip;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Washi grain over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-kin);
+  color: var(--color-sumi);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-shu);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: var(--color-sumi);
+  color: var(--color-washi);
+  padding: 0.75rem 1rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Paper-cut scenes ─────────────────────────────── */
+.paper-shadow {
+  filter: drop-shadow(0 10px 7px rgba(28, 27, 24, 0.26));
+}
+.scene-fade {
+  transition: opacity 0.7s ease;
+}
+.scene-3d {
+  transition: transform 1.3s var(--ease-fold);
+}
+
+@keyframes paper-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-3deg); }
+}
+@keyframes ball-hop {
+  0%, 100% { transform: translateY(0) scale(1.08, 0.92); }
+  12% { transform: translateY(-6px) scale(1); }
+  50% { transform: translateY(-46px) rotate(180deg); }
+}
+@keyframes crowd-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+.paper-playing [data-bob] {
+  animation: paper-bob 1.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.paper-playing [data-bob='b'] {
+  animation-delay: -0.75s;
+}
+.paper-playing [data-hop] {
+  animation: ball-hop 1.1s cubic-bezier(0.3, 0, 0.7, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.paper-playing [data-crowd] {
+  animation: crowd-wave 1.4s ease-in-out infinite;
+}
+.paper-playing [data-crowd='1'] { animation-delay: -0.35s; }
+.paper-playing [data-crowd='2'] { animation-delay: -0.7s; }
+.paper-playing [data-crowd='3'] { animation-delay: -1.05s; }
+
+.animate-blink { animation: blink 1.1s steps(1) infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+
+/* Shadow-box cards: layers lift apart on hover */
+.box-layer {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.group:hover .box-layer {
+  transform: translateY(calc(var(--d) * -7px)) scale(calc(1 + var(--d) * 0.012));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
